@@ -292,6 +292,8 @@ function VotingScreen({
   const item2 = match.item2!;
   const progress = total > 0 ? (completed / total) * 100 : 0;
 
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
   const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
     setElapsed(0);
@@ -330,12 +332,12 @@ function VotingScreen({
       <div className="matchup">
         <button className="choice-card" onClick={() => onVote(item1)}>
           <span className="card-item-name">{item1.name}</span>
-          <span className="key-hint">[1] or [←]</span>
+          {!isTouchDevice && <span className="key-hint">[1] or [←]</span>}
         </button>
         <div className="vs">VS</div>
         <button className="choice-card" onClick={() => onVote(item2)}>
           <span className="card-item-name">{item2.name}</span>
-          <span className="key-hint">[2] or [→]</span>
+          {!isTouchDevice && <span className="key-hint">[2] or [→]</span>}
         </button>
       </div>
 
