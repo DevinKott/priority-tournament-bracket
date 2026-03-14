@@ -376,8 +376,8 @@ function VotingScreen({
     function handleKeyDown(e: KeyboardEvent) {
       const tag = (e.target as HTMLElement).tagName;
       if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag)) return;
-      if (e.key === '1' || e.key === 'ArrowLeft') onVote(item1);
-      else if (e.key === '2' || e.key === 'ArrowRight') onVote(item2);
+      if (e.key === '1') onVote(item1);
+      else if (e.key === '2') onVote(item2);
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
