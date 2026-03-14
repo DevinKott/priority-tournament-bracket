@@ -96,11 +96,15 @@ function InputScreen({
   onAbout,
   showTimer,
   onShowTimerChange,
+  keyboardShortcuts,
+  onKeyboardShortcutsChange,
 }: {
   onStart: (items: Item[]) => void;
   onAbout?: () => void;
   showTimer: boolean;
   onShowTimerChange: (v: boolean) => void;
+  keyboardShortcuts: boolean;
+  onKeyboardShortcutsChange: (v: boolean) => void;
 }) {
   const [text, setText] = useState('');
 
@@ -182,6 +186,19 @@ function InputScreen({
                 <div className="options-label">Show decision timer</div>
                 <div className="options-description">
                   Times each choice; used to surface your hardest decisions at the end.
+                </div>
+              </div>
+            </label>
+            <label className="options-row">
+              <input
+                type="checkbox"
+                checked={keyboardShortcuts}
+                onChange={(e) => onKeyboardShortcutsChange(e.target.checked)}
+              />
+              <div>
+                <div className="options-label">Keyboard shortcuts</div>
+                <div className="options-description">
+                  Use 1/← and 2/→ to vote without clicking.
                 </div>
               </div>
             </label>
@@ -309,6 +326,7 @@ function VotingScreen({
   onUndo,
   canUndo,
   showTimer = true,
+  keyboardShortcuts = true,
   headingRef,
 }: {
   match: Match;
@@ -319,6 +337,7 @@ function VotingScreen({
   onUndo: () => void;
   canUndo: boolean;
   showTimer?: boolean;
+  keyboardShortcuts?: boolean;
   headingRef?: React.RefObject<HTMLDivElement | null>;
 }) {
   const item1 = match.item1!;
@@ -335,6 +354,7 @@ function VotingScreen({
   }, [match.id]);
 
   useEffect(() => {
+    if (!keyboardShortcuts) return;
     function handleKeyDown(e: KeyboardEvent) {
       const tag = (e.target as HTMLElement).tagName;
       if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag)) return;
@@ -343,7 +363,7 @@ function VotingScreen({
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [item1, item2, onVote]);
+  }, [item1, item2, onVote, keyboardShortcuts]);
 
   return (
     <div className="screen voting-screen">
@@ -374,12 +394,12 @@ function VotingScreen({
       <div className="matchup">
         <button className="choice-card" onClick={() => onVote(item1)} aria-label={`Vote for ${item1.name}`}>
           <span className="card-item-name" aria-hidden="true">{item1.name}</span>
-          {!isTouchDevice && <span className="key-hint" aria-hidden="true">[1] or [←]</span>}
+          {!isTouchDevice && keyboardShortcuts && <span className="key-hint" aria-hidden="true">[1] or [←]</span>}
         </button>
         <div className="vs">VS</div>
         <button className="choice-card" onClick={() => onVote(item2)} aria-label={`Vote for ${item2.name}`}>
           <span className="card-item-name" aria-hidden="true">{item2.name}</span>
-          {!isTouchDevice && <span className="key-hint" aria-hidden="true">[2] or [→]</span>}
+          {!isTouchDevice && keyboardShortcuts && <span className="key-hint" aria-hidden="true">[2] or [→]</span>}
         </button>
       </div>
 
@@ -527,6 +547,7 @@ function ResultsScreen({
 export default function App() {
   const [showAbout, setShowAbout] = useState(false);
   const [showTimer, setShowTimer] = useState(true);
+  const [keyboardShortcuts, setKeyboardShortcuts] = useState(true);
   const [phase, setPhase] = useState<Phase>('input');
   const [items, setItems] = useState<Item[]>([]);
   const [rounds, setRounds] = useState<Match[][]>([]);
@@ -766,6 +787,8 @@ export default function App() {
             onAbout={() => setShowAbout(true)}
             showTimer={showTimer}
             onShowTimerChange={setShowTimer}
+            keyboardShortcuts={keyboardShortcuts}
+            onKeyboardShortcutsChange={setKeyboardShortcuts}
           />
         )}
 
@@ -779,6 +802,7 @@ export default function App() {
             onUndo={handleUndo}
             canUndo={canUndo}
             showTimer={showTimer}
+            keyboardShortcuts={keyboardShortcuts}
             headingRef={votingHeadingRef}
           />
         )}
@@ -795,6 +819,7 @@ export default function App() {
             onUndo={handleUndo}
             canUndo={canUndo}
             showTimer={showTimer}
+            keyboardShortcuts={keyboardShortcuts}
             headingRef={votingHeadingRef}
           />
         )}
