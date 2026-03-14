@@ -192,7 +192,7 @@ body {
 .textarea {
   width: 100%;
   padding: 12px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid #64748b;
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.9rem;
@@ -489,7 +489,7 @@ body {
 
 .btn-undo {
   background: transparent;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #64748b;
   color: #475569;
   font-size: 0.75rem;
   font-weight: 600;
