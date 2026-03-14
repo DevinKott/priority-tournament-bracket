@@ -350,10 +350,17 @@ function VotingScreen({
             ← Undo
           </button>
         </div>
-        <div className="progress-info">
+        <div className="progress-info" aria-live="polite">
           {completed} of {total} matchups decided
         </div>
-        <div className="progress-bar">
+        <div
+          className="progress-bar"
+          role="progressbar"
+          aria-valuenow={completed}
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-label={`${completed} of ${total} matchups decided`}
+        >
           <div className="progress-fill" style={{ width: `${progress}%` }} />
         </div>
       </div>
