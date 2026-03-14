@@ -362,7 +362,7 @@ function VotingScreen({
   const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
     setElapsed(0);
-    const id = setInterval(() => setElapsed((e) => e + 100), 100);
+    const id = setInterval(() => setElapsed((e) => e + 500), 500);
     return () => clearInterval(id);
   }, [match.id]);
 
@@ -416,7 +416,7 @@ function VotingScreen({
         </button>
       </div>
 
-      {showTimer && <div className="vote-timer">⏱ {(elapsed / 1000).toFixed(1)}s</div>}
+      {showTimer && <div className="vote-timer" aria-hidden="true">⏱ {(elapsed / 1000).toFixed(1)}s</div>}
     </div>
   );
 }
