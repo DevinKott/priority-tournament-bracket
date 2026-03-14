@@ -223,7 +223,7 @@ body {
 
 .item-count {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: #64748b;
   margin-top: 6px;
   margin-bottom: 20px;
   min-height: 18px;
@@ -297,7 +297,7 @@ body {
   text-align: center;
   margin-top: 16px;
   font-size: 0.78rem;
-  color: #cbd5e1;
+  color: #64748b;
   letter-spacing: 0.03em;
 }
 
@@ -351,7 +351,7 @@ body {
 .vs {
   font-size: 0.8rem;
   font-weight: 800;
-  color: #94a3b8;
+  color: #475569;
   background: #f1f5f9;
   border-radius: 50%;
   width: 44px;
@@ -425,7 +425,7 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #94a3b8;
+  color: #64748b;
   padding: 12px 0 6px;
   border-bottom: 1px solid #f1f5f9;
 }
@@ -467,7 +467,7 @@ body {
 
 .rank-other {
   background: #f1f5f9;
-  color: #94a3b8;
+  color: #475569;
 }
 
 .item-name {
@@ -489,7 +489,7 @@ body {
 .btn-undo {
   background: transparent;
   border: 1.5px solid #e2e8f0;
-  color: #64748b;
+  color: #475569;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 4px 12px;
@@ -522,7 +522,7 @@ body {
 
 .key-hint {
   font-size: 0.65rem;
-  color: #94a3b8;
+  color: #64748b;
   font-weight: 400;
   letter-spacing: 0.02em;
   flex-shrink: 0;
@@ -574,7 +574,7 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #94a3b8;
+  color: #64748b;
   text-align: center;
   height: 28px;
   display: flex;
@@ -618,7 +618,7 @@ body {
 }
 
 .bracket-bye {
-  color: #cbd5e1;
+  color: #64748b;
   font-style: italic;
 }
 
