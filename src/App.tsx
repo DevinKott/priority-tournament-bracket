@@ -598,6 +598,16 @@ export default function App() {
   const totalMatches = items.length > 0 ? items.length - 1 : 0;
   const canUndo = voteHistory.length > 0;
 
+  useEffect(() => {
+    const titles: Record<Phase, string> = {
+      input: 'Priority Bracket — Add Items',
+      voting: 'Priority Bracket — Voting',
+      results: 'Priority Bracket — Your Results',
+      consolation: 'Priority Bracket — Refining Rankings',
+    };
+    document.title = titles[phase] ?? 'Priority Bracket';
+  }, [phase]);
+
   function captureSnapshot(): VoteSnapshot {
     return {
       rounds: cloneRounds(rounds),
