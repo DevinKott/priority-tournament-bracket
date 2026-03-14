@@ -46,7 +46,7 @@ function AboutScreen({ onBack }: { onBack: () => void }) {
     <div className="screen input-screen">
       <div className="card">
         <button className="btn-undo" onClick={onBack} style={{ marginBottom: '20px' }}>
-          ← Back
+          <span aria-hidden="true">← </span>Back
         </button>
         <h2>About Priority Bracket</h2>
 
@@ -389,7 +389,7 @@ function VotingScreen({
         <div className="voting-header-top">
           <h2 className="round-badge" ref={headingRef} tabIndex={-1}>{roundLabel}</h2>
           <button className="btn-undo" onClick={onUndo} disabled={!canUndo}>
-            ← Undo
+            <span aria-hidden="true">← </span>Undo
           </button>
         </div>
         <div className="progress-info" aria-live="polite">
@@ -486,7 +486,7 @@ function ResultsScreen({
             <h2 ref={headingRef} tabIndex={-1}>Your Priority List</h2>
             {canUndo && (
               <button className="btn-undo" onClick={onUndo}>
-                ← Undo
+                <span aria-hidden="true">← </span>Undo
               </button>
             )}
           </div>
