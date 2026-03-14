@@ -781,7 +781,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <span className="header-icon">&#127942;</span>
+        <span className="header-icon" aria-hidden="true">&#127942;</span>
         <h1>Priority Bracket</h1>
         <div className="header-tagline">
           <div>Created with AI.</div>
