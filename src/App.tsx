@@ -794,7 +794,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="app-main">
+      <main className="app-main" aria-label="Main content">
         <div aria-live="polite" aria-atomic="true" className="sr-only">
           {phaseAnnouncement}
         </div>
