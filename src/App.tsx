@@ -309,6 +309,7 @@ function VotingScreen({
   onUndo,
   canUndo,
   showTimer = true,
+  headingRef,
 }: {
   match: Match;
   roundLabel: string;
@@ -318,6 +319,7 @@ function VotingScreen({
   onUndo: () => void;
   canUndo: boolean;
   showTimer?: boolean;
+  headingRef?: React.RefObject<HTMLDivElement | null>;
 }) {
   const item1 = match.item1!;
   const item2 = match.item2!;
@@ -345,7 +347,7 @@ function VotingScreen({
     <div className="screen voting-screen">
       <div className="voting-header">
         <div className="voting-header-top">
-          <div className="round-badge">{roundLabel}</div>
+          <div className="round-badge" ref={headingRef} tabIndex={-1}>{roundLabel}</div>
           <button className="btn-undo" onClick={onUndo} disabled={!canUndo}>
             ← Undo
           </button>
@@ -397,6 +399,7 @@ function ResultsScreen({
   itemCount,
   onUndo,
   canUndo,
+  headingRef,
 }: {
   priorityList: PriorityEntry[];
   totalRounds: number;
@@ -408,6 +411,7 @@ function ResultsScreen({
   itemCount: number;
   onUndo: () => void;
   canUndo: boolean;
+  headingRef?: React.RefObject<HTMLHeadingElement | null>;
 }) {
   function getRankClass(rank: number): string {
     if (rank === 1) return 'rank-badge rank-1';
@@ -439,7 +443,7 @@ function ResultsScreen({
       <div className="results-card">
         <div className="results-header">
           <div className="results-header-row">
-            <h2>Your Priority List</h2>
+            <h2 ref={headingRef} tabIndex={-1}>Your Priority List</h2>
             {canUndo && (
               <button className="btn-undo" onClick={onUndo}>
                 ← Undo
@@ -537,6 +541,10 @@ export default function App() {
   const [consolationTotal, setConsolationTotal] = useState(0);
   const [consolationResults, setConsolationResults] = useState<Map<number, Item[]>>(new Map());
 
+  const [phaseAnnouncement, setPhaseAnnouncement] = useState('');
+  const votingHeadingRef = useRef<HTMLDivElement>(null);
+  const resultsHeadingRef = useRef<HTMLHeadingElement>(null);
+
   // Undo history
   const [voteHistory, setVoteHistory] = useState<VoteSnapshot[]>([]);
 
@@ -580,6 +588,8 @@ export default function App() {
     setVoteTimes([]);
     matchStartTime.current = Date.now();
     setPhase('voting');
+    setPhaseAnnouncement('Bracket generated. Voting has begun.');
+    requestAnimationFrame(() => votingHeadingRef.current?.focus());
   }
 
   function handleVote(winner: Item) {
@@ -611,6 +621,8 @@ export default function App() {
       matchStartTime.current = Date.now();
     } else {
       setPhase('results');
+      setPhaseAnnouncement('All matchups complete. Your priority list is ready.');
+      requestAnimationFrame(() => resultsHeadingRef.current?.focus());
     }
   }
 
@@ -630,6 +642,8 @@ export default function App() {
     setConsolationResults(new Map());
     matchStartTime.current = Date.now();
     setPhase('consolation');
+    setPhaseAnnouncement('Refining your rankings. Voting has begun.');
+    requestAnimationFrame(() => votingHeadingRef.current?.focus());
   }
 
   function handleConsolationVote(winner: Item) {
@@ -738,6 +752,10 @@ export default function App() {
       </header>
 
       <main className="app-main">
+        <div aria-live="polite" aria-atomic="true" className="sr-only">
+          {phaseAnnouncement}
+        </div>
+
         {showAbout && <AboutScreen onBack={() => setShowAbout(false)} />}
 
         {!showAbout && phase === 'input' && (
@@ -759,6 +777,7 @@ export default function App() {
             onUndo={handleUndo}
             canUndo={canUndo}
             showTimer={showTimer}
+            headingRef={votingHeadingRef}
           />
         )}
 
@@ -774,6 +793,7 @@ export default function App() {
             onUndo={handleUndo}
             canUndo={canUndo}
             showTimer={showTimer}
+            headingRef={votingHeadingRef}
           />
         )}
 
@@ -798,6 +818,7 @@ export default function App() {
                 itemCount={items.filter((i) => !i.isBye).length}
                 onUndo={handleUndo}
                 canUndo={canUndo}
+                headingRef={resultsHeadingRef}
               />
             );
           })()}
