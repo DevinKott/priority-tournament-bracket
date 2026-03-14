@@ -176,30 +176,34 @@ function InputScreen({
         <details className="options-section">
           <summary className="options-toggle">Options</summary>
           <div className="options-body">
-            <label className="options-row">
+            <label className="options-row" htmlFor="show-timer-checkbox">
               <input
+                id="show-timer-checkbox"
                 type="checkbox"
                 checked={showTimer}
                 onChange={(e) => onShowTimerChange(e.target.checked)}
+                aria-describedby="show-timer-desc"
               />
               <div>
-                <div className="options-label">Show decision timer</div>
-                <div className="options-description">
+                <span className="options-label">Show decision timer</span>
+                <span id="show-timer-desc" className="options-description">
                   Times each choice; used to surface your hardest decisions at the end.
-                </div>
+                </span>
               </div>
             </label>
-            <label className="options-row">
+            <label className="options-row" htmlFor="keyboard-shortcuts-checkbox">
               <input
+                id="keyboard-shortcuts-checkbox"
                 type="checkbox"
                 checked={keyboardShortcuts}
                 onChange={(e) => onKeyboardShortcutsChange(e.target.checked)}
+                aria-describedby="keyboard-shortcuts-desc"
               />
               <div>
-                <div className="options-label">Keyboard shortcuts</div>
-                <div className="options-description">
+                <span className="options-label">Keyboard shortcuts</span>
+                <span id="keyboard-shortcuts-desc" className="options-description">
                   Use 1/← and 2/→ to vote without clicking.
-                </div>
+                </span>
               </div>
             </label>
           </div>
