@@ -206,6 +206,21 @@ body {
   border-color: #4f46e5;
 }
 
+.btn:focus-visible,
+.choice-card:focus-visible,
+.btn-undo:focus-visible,
+.btn-example:focus-visible,
+.btn-about-link:focus-visible {
+  outline: 3px solid #4f46e5;
+  outline-offset: 3px;
+}
+
+.textarea:focus-visible {
+  border-color: #4f46e5;
+  outline: 3px solid #4f46e5;
+  outline-offset: 0;
+}
+
 .item-count {
   font-size: 0.8rem;
   color: #94a3b8;
