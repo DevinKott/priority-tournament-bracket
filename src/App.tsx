@@ -36,6 +36,7 @@ type VoteSnapshot = {
   consolationMatch: number;
   consolationCompleted: number;
   consolationResults: Map<number, Item[]>;
+  consolationTotal: number;
   voteTimes: VoteTime[];
 };
 
@@ -210,7 +211,7 @@ function InputScreen({
               <div>
                 <span className="options-label">Keyboard shortcuts</span>
                 <span id="keyboard-shortcuts-desc" className="options-description">
-                  Use 1/← and 2/→ to vote without clicking.
+                  Use 1 and 2 to vote without clicking.
                 </span>
               </div>
             </label>
@@ -269,7 +270,7 @@ function BracketView({ rounds, totalRounds }: { rounds: Match[][]; totalRounds: 
   return (
     <div
       className="bracket-view"
-      role="img"
+      role="region"
       aria-label={`Tournament bracket: ${rounds.length} round${rounds.length !== 1 ? 's' : ''}`}
     >
       {rounds.map((round, ri) => (
@@ -335,6 +336,8 @@ function BracketView({ rounds, totalRounds }: { rounds: Match[][]; totalRounds: 
 
 // ── Voting Screen ───────────────────────────────────────────────────────────
 
+const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
 function VotingScreen({
   match,
   roundLabel,
@@ -361,8 +364,6 @@ function VotingScreen({
   const item1 = match.item1!;
   const item2 = match.item2!;
   const progress = total > 0 ? (completed / total) * 100 : 0;
-
-  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
   const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
@@ -412,12 +413,12 @@ function VotingScreen({
       <div className="matchup">
         <button className="choice-card" onClick={() => onVote(item1)} aria-label={`Vote for ${item1.name}`}>
           <span className="card-item-name" aria-hidden="true">{item1.name}</span>
-          {!isTouchDevice && keyboardShortcuts && <span className="key-hint" aria-hidden="true">[1] or [←]</span>}
+          {!isTouchDevice && keyboardShortcuts && <span className="key-hint" aria-hidden="true">[1]</span>}
         </button>
         <div className="vs">VS</div>
         <button className="choice-card" onClick={() => onVote(item2)} aria-label={`Vote for ${item2.name}`}>
           <span className="card-item-name" aria-hidden="true">{item2.name}</span>
-          {!isTouchDevice && keyboardShortcuts && <span className="key-hint" aria-hidden="true">[2] or [→]</span>}
+          {!isTouchDevice && keyboardShortcuts && <span className="key-hint" aria-hidden="true">[2]</span>}
         </button>
       </div>
 
@@ -621,6 +622,7 @@ export default function App() {
       consolationMatch,
       consolationCompleted,
       consolationResults: new Map(consolationResults),
+      consolationTotal,
       voteTimes: [...voteTimes],
     };
   }
@@ -770,6 +772,7 @@ export default function App() {
     setConsolationMatch(snapshot.consolationMatch);
     setConsolationCompleted(snapshot.consolationCompleted);
     setConsolationResults(snapshot.consolationResults);
+    setConsolationTotal(snapshot.consolationTotal);
     setVoteTimes(snapshot.voteTimes);
     setVoteHistory((prev) => prev.slice(0, -1));
     matchStartTime.current = Date.now();

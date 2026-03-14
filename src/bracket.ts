@@ -110,7 +110,16 @@ export function findNextRealMatch(
 }
 
 export function cloneRounds(rounds: Match[][]): Match[][] {
-  return rounds.map((round) => round.map((match) => ({ ...match })));
+  const cloneItem = (item: Item | null): Item | null =>
+    item ? { ...item } : null;
+  return rounds.map((round) =>
+    round.map((match) => ({
+      ...match,
+      item1: cloneItem(match.item1),
+      item2: cloneItem(match.item2),
+      winner: cloneItem(match.winner),
+    }))
+  );
 }
 
 export function getTierLabel(lossRound: number, totalRounds: number): string {
