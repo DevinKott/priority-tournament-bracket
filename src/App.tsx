@@ -226,7 +226,7 @@ function InputScreen({
         </button>
 
         {onAbout && (
-          <button className="btn-about-link" onClick={onAbout}>
+          <button className="btn-about-link" aria-label="About Priority Bracket" onClick={onAbout}>
             About
           </button>
         )}
