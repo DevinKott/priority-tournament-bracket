@@ -361,14 +361,14 @@ function VotingScreen({
       <div className="voting-prompt">Which would you rather have?</div>
 
       <div className="matchup">
-        <button className="choice-card" onClick={() => onVote(item1)}>
-          <span className="card-item-name">{item1.name}</span>
-          {!isTouchDevice && <span className="key-hint">[1] or [←]</span>}
+        <button className="choice-card" onClick={() => onVote(item1)} aria-label={`Vote for ${item1.name}`}>
+          <span className="card-item-name" aria-hidden="true">{item1.name}</span>
+          {!isTouchDevice && <span className="key-hint" aria-hidden="true">[1] or [←]</span>}
         </button>
         <div className="vs">VS</div>
-        <button className="choice-card" onClick={() => onVote(item2)}>
-          <span className="card-item-name">{item2.name}</span>
-          {!isTouchDevice && <span className="key-hint">[2] or [→]</span>}
+        <button className="choice-card" onClick={() => onVote(item2)} aria-label={`Vote for ${item2.name}`}>
+          <span className="card-item-name" aria-hidden="true">{item2.name}</span>
+          {!isTouchDevice && <span className="key-hint" aria-hidden="true">[2] or [→]</span>}
         </button>
       </div>
 
