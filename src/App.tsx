@@ -336,6 +336,8 @@ function VotingScreen({
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
+      const tag = (e.target as HTMLElement).tagName;
+      if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag)) return;
       if (e.key === '1' || e.key === 'ArrowLeft') onVote(item1);
       else if (e.key === '2' || e.key === 'ArrowRight') onVote(item2);
     }
