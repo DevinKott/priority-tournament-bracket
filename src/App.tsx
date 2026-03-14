@@ -485,19 +485,21 @@ function ResultsScreen({
           <div className="results-sidebar">
             <ol className="priority-list">
               {tiers.map((tier, ti) => (
-                <li key={ti} className="priority-group">
-                  <div className="tier-label">
+                <li key={ti} className="priority-group" role="presentation">
+                  <div className="tier-label" role="heading" aria-level={3}>
                     {getTierLabel(tier[0].lossRound, totalRounds)}
                   </div>
-                  {tier.map((entry) => (
-                    <div
-                      key={entry.item.id}
-                      className="priority-item"
-                    >
-                      <div className={getRankClass(entry.rank)}>#{entry.rank}</div>
-                      <div className="item-name">{entry.item.name}</div>
-                    </div>
-                  ))}
+                  <ol>
+                    {tier.map((entry) => (
+                      <li
+                        key={entry.item.id}
+                        className="priority-item"
+                      >
+                        <div className={getRankClass(entry.rank)}>#{entry.rank}</div>
+                        <div className="item-name">{entry.item.name}</div>
+                      </li>
+                    ))}
+                  </ol>
                 </li>
               ))}
             </ol>
