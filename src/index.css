@@ -723,14 +723,13 @@ summary.options-toggle::-webkit-details-marker {
   display: none;
 }
 
-summary.options-toggle::before {
-  content: '▸';
+.options-toggle-icon {
   font-size: 0.75rem;
   transition: transform 0.15s;
   display: inline-block;
 }
 
-details[open] summary.options-toggle::before {
+details[open] summary.options-toggle .options-toggle-icon {
   transform: rotate(90deg);
 }
 

@@ -174,7 +174,10 @@ function InputScreen({
         </div>
 
         <details className="options-section">
-          <summary className="options-toggle">Options</summary>
+          <summary className="options-toggle">
+            <span aria-hidden="true" className="options-toggle-icon">▸</span>
+            Options
+          </summary>
           <div className="options-body">
             <label className="options-row" htmlFor="show-timer-checkbox">
               <input
