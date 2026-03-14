@@ -134,7 +134,7 @@ function InputScreen({
   return (
     <div className="screen input-screen">
       <div className="card">
-        <h2>Priority Bracket</h2>
+        <h2>Rank Your Items</h2>
         <p className="subtitle">
           Enter the items you want to prioritize — one per line. Then pick
           winners in each head-to-head matchup and we'll build your ranked list!
@@ -369,7 +369,7 @@ function VotingScreen({
     <div className="screen voting-screen">
       <div className="voting-header">
         <div className="voting-header-top">
-          <div className="round-badge" ref={headingRef} tabIndex={-1}>{roundLabel}</div>
+          <h2 className="round-badge" ref={headingRef} tabIndex={-1}>{roundLabel}</h2>
           <button className="btn-undo" onClick={onUndo} disabled={!canUndo}>
             ← Undo
           </button>
