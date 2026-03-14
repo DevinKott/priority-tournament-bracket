@@ -91,7 +91,17 @@ function AboutScreen({ onBack }: { onBack: () => void }) {
 
 // ── Input Screen ────────────────────────────────────────────────────────────
 
-function InputScreen({ onStart, onAbout }: { onStart: (items: Item[]) => void; onAbout?: () => void }) {
+function InputScreen({
+  onStart,
+  onAbout,
+  showTimer,
+  onShowTimerChange,
+}: {
+  onStart: (items: Item[]) => void;
+  onAbout?: () => void;
+  showTimer: boolean;
+  onShowTimerChange: (v: boolean) => void;
+}) {
   const [text, setText] = useState('');
 
   const lines = text
@@ -158,6 +168,25 @@ function InputScreen({ onStart, onAbout }: { onStart: (items: Item[]) => void; o
           {count >= 2 &&
             ` — bracket needs ${count - 1} matchup${count - 1 === 1 ? '' : 's'}`}
         </div>
+
+        <details className="options-section">
+          <summary className="options-toggle">Options</summary>
+          <div className="options-body">
+            <label className="options-row">
+              <input
+                type="checkbox"
+                checked={showTimer}
+                onChange={(e) => onShowTimerChange(e.target.checked)}
+              />
+              <div>
+                <div className="options-label">Show decision timer</div>
+                <div className="options-description">
+                  Times each choice; used to surface your hardest decisions at the end.
+                </div>
+              </div>
+            </label>
+          </div>
+        </details>
 
         <button
           className="btn btn-primary"
@@ -279,6 +308,7 @@ function VotingScreen({
   onVote,
   onUndo,
   canUndo,
+  showTimer = true,
 }: {
   match: Match;
   roundLabel: string;
@@ -287,6 +317,7 @@ function VotingScreen({
   onVote: (winner: Item) => void;
   onUndo: () => void;
   canUndo: boolean;
+  showTimer?: boolean;
 }) {
   const item1 = match.item1!;
   const item2 = match.item2!;
@@ -341,7 +372,7 @@ function VotingScreen({
         </button>
       </div>
 
-      <div className="vote-timer">⏱ {(elapsed / 1000).toFixed(1)}s</div>
+      {showTimer && <div className="vote-timer">⏱ {(elapsed / 1000).toFixed(1)}s</div>}
     </div>
   );
 }
@@ -482,6 +513,7 @@ function ResultsScreen({
 
 export default function App() {
   const [showAbout, setShowAbout] = useState(false);
+  const [showTimer, setShowTimer] = useState(true);
   const [phase, setPhase] = useState<Phase>('input');
   const [items, setItems] = useState<Item[]>([]);
   const [rounds, setRounds] = useState<Match[][]>([]);
@@ -701,7 +733,14 @@ export default function App() {
       <main className="app-main">
         {showAbout && <AboutScreen onBack={() => setShowAbout(false)} />}
 
-        {!showAbout && phase === 'input' && <InputScreen onStart={handleStart} onAbout={() => setShowAbout(true)} />}
+        {!showAbout && phase === 'input' && (
+          <InputScreen
+            onStart={handleStart}
+            onAbout={() => setShowAbout(true)}
+            showTimer={showTimer}
+            onShowTimerChange={setShowTimer}
+          />
+        )}
 
         {phase === 'voting' && rounds.length > 0 && (
           <VotingScreen
@@ -712,6 +751,7 @@ export default function App() {
             onVote={handleVote}
             onUndo={handleUndo}
             canUndo={canUndo}
+            showTimer={showTimer}
           />
         )}
 
@@ -726,6 +766,7 @@ export default function App() {
             onVote={handleConsolationVote}
             onUndo={handleUndo}
             canUndo={canUndo}
+            showTimer={showTimer}
           />
         )}
 

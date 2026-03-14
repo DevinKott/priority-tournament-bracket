@@ -660,6 +660,80 @@ body {
   flex-shrink: 0;
 }
 
+/* ── Options Section ───────────────────────────────────── */
+
+.options-section {
+  margin-top: 4px;
+  margin-bottom: 20px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+summary.options-toggle {
+  list-style: none;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+  border-radius: 10px;
+}
+
+summary.options-toggle::-webkit-details-marker {
+  display: none;
+}
+
+summary.options-toggle::before {
+  content: '▸';
+  font-size: 0.75rem;
+  transition: transform 0.15s;
+  display: inline-block;
+}
+
+details[open] summary.options-toggle::before {
+  transform: rotate(90deg);
+}
+
+summary.options-toggle:hover {
+  background: #f1f5f9;
+}
+
+.options-body {
+  padding: 10px 16px 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.options-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.options-row input[type='checkbox'] {
+  margin-top: 3px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.options-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.options-description {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
 /* ── About Screen ──────────────────────────────────────── */
 
 .btn-about-link {
