@@ -107,6 +107,7 @@ function InputScreen({
   onKeyboardShortcutsChange: (v: boolean) => void;
 }) {
   const [text, setText] = useState('');
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const lines = text
     .split('\n')
@@ -144,6 +145,7 @@ function InputScreen({
           Your items (one per line)
         </label>
         <textarea
+          ref={textareaRef}
           id="items-input"
           className="textarea"
           value={text}
@@ -161,7 +163,10 @@ function InputScreen({
               <span style={{ color: '#cbd5e1' }}>|</span>
               <button
                 className="btn-example"
-                onClick={() => setText('Office chair\nMechanical keyboard\nNew headphones\nStanding desk\nWebcam\n4K monitor')}
+                onClick={() => {
+                  setText('Office chair\nMechanical keyboard\nNew headphones\nStanding desk\nWebcam\n4K monitor');
+                  textareaRef.current?.focus();
+                }}
               >
                 Try an example
               </button>
