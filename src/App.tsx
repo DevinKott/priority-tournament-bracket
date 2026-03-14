@@ -726,7 +726,7 @@ export default function App() {
         <h1>Priority Bracket</h1>
         <div className="header-tagline">
           <div>Created with AI.</div>
-          <div>&copy; 2026 Devin Kott</div>
+          <div><a href="https://www.devinkott.com/" target="_blank" rel="noopener noreferrer" className="copyright-link">&copy; 2026 Devin Kott</a></div>
         </div>
       </header>
 
