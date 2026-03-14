@@ -120,7 +120,8 @@ body {
 }
 
 .btn-primary:disabled {
-  background: #a5b4fc;
+  background: #818cf8;
+  color: #fff;
   cursor: not-allowed;
   transform: none;
 }
