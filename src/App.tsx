@@ -234,6 +234,8 @@ function BracketConnectors({ countFrom }: { countFrom: number }) {
         viewBox="0 0 40 100"
         preserveAspectRatio="none"
         className="bracket-connectors-svg"
+        aria-hidden="true"
+        focusable="false"
       >
         {Array.from({ length: countTo }, (_, i) => {
           const topIdx = 2 * i;
@@ -253,7 +255,11 @@ function BracketConnectors({ countFrom }: { countFrom: number }) {
 
 function BracketView({ rounds, totalRounds }: { rounds: Match[][]; totalRounds: number }) {
   return (
-    <div className="bracket-view">
+    <div
+      className="bracket-view"
+      role="img"
+      aria-label={`Tournament bracket: ${rounds.length} round${rounds.length !== 1 ? 's' : ''}`}
+    >
       {rounds.map((round, ri) => (
         <Fragment key={ri}>
           <div className="bracket-round">
